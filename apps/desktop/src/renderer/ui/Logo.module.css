@@ -1,0 +1,117 @@
+.logo {
+  width: var(--layout-logo);
+  height: var(--layout-logo);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: var(--type-size-micro);
+  line-height: 15px;
+  font-weight: var(--type-weight-semibold);
+  border-radius: var(--radius-logo);
+  overflow: hidden;
+  white-space: nowrap;
+  background: color-mix(
+    in srgb,
+    var(--who) calc(var(--logo-tint-opacity) * 100%),
+    transparent
+  );
+  color: color-mix(in srgb, var(--who) 45%, white);
+}
+
+@media (prefers-color-scheme: light) {
+  .logo {
+    color: color-mix(in srgb, var(--who) 90%, black);
+  }
+}
+
+.logo[data-size="panel"],
+.logo[data-size="page"] {
+  width: var(--space-40);
+  height: var(--space-40);
+  border-radius: 9px;
+  font-size: var(--type-size-body);
+}
+
+.change {
+  position: relative;
+  flex: none;
+}
+
+.change[data-open="true"] {
+  z-index: 5;
+}
+
+.trigger {
+  display: block;
+  position: relative;
+  border: 0;
+  padding: 0;
+  border-radius: 9px;
+}
+
+.pencil {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: var(--space-16);
+  height: var(--space-16);
+  border-radius: var(--space-8);
+  display: grid;
+  place-items: center;
+  background: var(--line-rule);
+  border: 1.5px solid var(--surface-card);
+  color: var(--text-secondary);
+}
+
+.trigger:hover .pencil,
+.trigger[aria-expanded="true"] .pencil {
+  background: var(--line-strong);
+}
+
+.picker {
+  position: absolute;
+  top: calc(100% + var(--space-10));
+  left: 0;
+  z-index: 10;
+  width: 190px;
+  padding: 5px;
+  display: grid;
+  gap: 1px;
+  background: var(--surface-raised);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px var(--shadow-overlay);
+  animation: fade-in-up 0.14s;
+  -webkit-app-region: no-drag;
+}
+
+:global(html[data-still]) .picker {
+  animation: none;
+}
+
+.option {
+  border: 0;
+  border-radius: var(--radius-logo);
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  text-align: left;
+}
+
+.optionText {
+  display: grid;
+  line-height: 17px;
+}
+
+.option:hover:enabled,
+.option[aria-checked="true"] {
+  background: var(--tint);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

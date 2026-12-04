@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2025"],
+    "types": ["node"]
+  },
+  "include": [
+    "apps/desktop/src/core",
+    "apps/desktop/src/main",
+    "apps/desktop/src/preload",
+    "apps/desktop/src/present",
+    "apps/desktop/src/shared",
+    "apps/desktop/src/tokens",
+    "apps/desktop/test",
+    "apps/desktop/playground/export.ts",
+    "apps/desktop/*.ts",
+    "apps/bridge/src",
+    "apps/bridge/test",
+    "apps/simulator/src",
+    "apps/simulator/test",
+    "evals",
+    "scripts",
+    "seed/**/*.ts",
+    "test",
+    "*.ts"
+  ],
+  "exclude": ["apps/desktop/test/navigation.test.ts"]
+}

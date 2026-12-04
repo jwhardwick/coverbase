@@ -1,0 +1,16 @@
+{
+  "categories": [
+    { "name": "wages", "perMonth": 2, "cents": [262000, 262000], "merchants": ["Harbour & Vale Pty Ltd"], "income": true },
+    { "name": "home-loan", "perMonth": 1, "cents": [214000, 214000], "merchants": ["Northbank Home Loan"] },
+    { "name": "groceries", "perMonth": 9, "cents": [2800, 14800], "merchants": ["Corner Pantry", "Greenleaf Markets", "Alder Street Grocer"] },
+    { "name": "cafes", "perMonth": 12, "cents": [450, 2800], "merchants": ["Tin Cup Espresso", "Marrow & Rye", "The Long Bench", "Salt Bakery"] },
+    { "name": "restaurants", "perMonth": 4, "cents": [3200, 11800], "merchants": ["Nonna Pia", "Lantern House", "Smoke & Citrus"] },
+    { "name": "transport", "perMonth": 10, "cents": [320, 1680], "merchants": ["City Transit", "Hopper Rides"] },
+    { "name": "fuel", "perMonth": 2, "cents": [5200, 9400], "merchants": ["Ridge Fuel"] },
+    { "name": "mobile", "perMonth": 1, "cents": [3000, 3000], "merchants": ["Pebble Mobile"] },
+    { "name": "music", "perMonth": 1, "cents": [1399, 1399], "merchants": ["Waveform Music"] },
+    { "name": "gym", "perMonth": 2, "cents": [2950, 2950], "merchants": ["Ironbark Climbing"] },
+    { "name": "household", "perMonth": 2, "cents": [1900, 16900], "merchants": ["Hammer & Tin", "Linen Press"] },
+    { "name": "books", "perMonth": 2, "cents": [1499, 5600], "merchants": ["Second Shelf Books"] }
+  ]
+}

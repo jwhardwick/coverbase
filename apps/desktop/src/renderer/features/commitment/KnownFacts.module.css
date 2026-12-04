@@ -1,0 +1,51 @@
+.heading {
+  padding-bottom: var(--space-12);
+}
+
+.known {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding: 9px 0;
+  border-top: var(--stroke-hair) solid var(--line-rule);
+}
+
+.row dt {
+  width: 150px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.row dd {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.unfoldQuote {
+  margin-top: var(--space-8);
+  overflow: clip;
+  interpolate-size: allow-keywords;
+  animation: unfold 0.2s ease-out;
+}
+
+:global(html[data-still]) .unfoldQuote {
+  animation: none;
+}
+
+.toggle {
+  flex: none;
+}
+
+@keyframes unfold {
+  from {
+    height: 0;
+    margin-top: 0;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,362 @@
+[
+ {
+  "from": "Ironbark Climbing <members@ironbark.example>",
+  "subject": "Your membership fee goes up on 1 May",
+  "text": "From 1 May your fortnightly fee changes from $29.50 to $33.00. You can leave with 14 days notice.",
+  "keep": true
+ },
+ {
+  "from": "Margins <post@margins.example>",
+  "subject": "What the new energy bill means for renters",
+  "text": "Parliament passed the bill on Tuesday. Our explainer.",
+  "keep": false
+ },
+ {
+  "from": "State Roads <noreply@stateroads.example>",
+  "subject": "Registration for ABC12D is due in 6 weeks",
+  "text": "Your vehicle registration expires on 14 June. Pay online or at a service centre.",
+  "keep": true
+ },
+ {
+  "from": "CompareNest <email@comparenest.example>",
+  "subject": "Robin, could you be paying less for car insurance?",
+  "text": "Compare quotes from 12 insurers in two minutes.",
+  "keep": false
+ },
+ {
+  "from": "TollWay <accounts@tollway.example>",
+  "subject": "Toll notice: payment required",
+  "text": "A trip was recorded without a valid tag. $8.46 plus a $2.20 notice fee is due by 3 May.",
+  "keep": true
+ },
+ {
+  "from": "Copperline Bank <offers@copperline.example>",
+  "subject": "You could be eligible for a personal loan",
+  "text": "Rates from 7.9%. Apply in minutes.",
+  "keep": false
+ },
+ {
+  "from": "Harbour City Council <infringements@harbourcity.example>",
+  "subject": "Penalty notice 88120",
+  "text": "You have been issued a penalty of $129.00 for stopping in a no parking zone.",
+  "keep": true
+ },
+ {
+  "from": "Linen Press <shop@linenpress.example>",
+  "subject": "Your invoice for savings: 30% off everything",
+  "text": "Use code SAVE30 at checkout. Ends Sunday.",
+  "keep": false
+ },
+ {
+  "from": "Pebble Mobile <billing@pebblemobile.example>",
+  "subject": "We could not take your payment",
+  "text": "Your card was declined. Please update your payment method within 5 days to keep your service.",
+  "keep": true
+ },
+ {
+  "from": "Priya Nand <priya@friends.example>",
+  "subject": "I owe you for dinner!",
+  "text": "That was lovely. Same again next month? Photos attached.",
+  "keep": false
+ },
+ {
+  "from": "Waveform Music <no-reply@waveform.example>",
+  "subject": "Changes to your Premium plan",
+  "text": "From your next billing date the price will be $15.99 a month.",
+  "keep": true
+ },
+ {
+  "from": "Parcelpost <track@parcelpost.example>",
+  "subject": "Your parcel is out for delivery",
+  "text": "Arriving between 10am and 2pm.",
+  "keep": false
+ },
+ {
+  "from": "App Bazaar <no_reply@appbazaar.example>",
+  "subject": "Your receipt from App Bazaar",
+  "text": "Nimbus Weather Pro (annual), $24.99. Renews 11 May next year.",
+  "keep": true
+ },
+ {
+  "from": "Groupwalk <notify@groupwalk.example>",
+  "subject": "Tomas renewed his goal",
+  "text": "Cheer Tomas on! 40 km this week.",
+  "keep": false
+ },
+ {
+  "from": "Lumen Dental <accounts@lumendental.example>",
+  "subject": "Account statement",
+  "text": "Your balance of $186.00 is now 14 days overdue.",
+  "keep": true
+ },
+ {
+  "from": "Slow News Weekly <hello@slownews.example>",
+  "subject": "The price of everything",
+  "text": "Why a coffee costs $6, and other stories.",
+  "keep": false
+ },
+ {
+  "from": "Revenue Office <notices@revenue.example>",
+  "subject": "Land tax assessment available",
+  "text": "Your assessment has been issued. Amount payable and due date are in your portal.",
+  "keep": true
+ },
+ {
+  "from": "Field Notes Daily <daily@fieldnotes.example>",
+  "subject": "A trial that changed the law",
+  "text": "Long read: inside the courtroom.",
+  "keep": false
+ },
+ {
+  "from": "Kestrel Water <bills@kestrelwater.example>",
+  "subject": "Your quarterly account is ready",
+  "text": "Usage 31 kL. Amount due $212.70 by 19 May.",
+  "keep": true
+ },
+ {
+  "from": "Trailhead Outfitters <hello@trailhead.example>",
+  "subject": "Final reminder: 40% off tents",
+  "text": "Do not miss out.",
+  "keep": false
+ },
+ {
+  "from": "CloudNest <billing@cloudnest.example>",
+  "subject": "Storage plan renews tomorrow",
+  "text": "Your 2 TB plan will renew automatically for $149.99.",
+  "keep": true
+ },
+ {
+  "from": "Book Club <jo@friends.example>",
+  "subject": "Moved to Tuesday",
+  "text": "Does 7pm still work? Bring the pink one.",
+  "keep": false
+ },
+ {
+  "from": "Juniper Pet Insurance <policy@juniperpet.example>",
+  "subject": "Policy documents for Biscuit",
+  "text": "Your new policy period starts on 2 June. Fortnightly instalments are $31.40.",
+  "keep": true
+ },
+ {
+  "from": "Pinboard Club <updates@pinboardclub.example>",
+  "subject": "3 new replies to your post",
+  "text": "Someone replied about sourdough.",
+  "keep": false
+ },
+ {
+  "from": "Meridian Travel <refunds@meridian.example>",
+  "subject": "Your refund is being processed",
+  "text": "We have refunded $420.00 to your card. Allow 5 to 7 business days.",
+  "keep": true
+ },
+ {
+  "from": "Second Shelf Books <books@secondshelf.example>",
+  "subject": "New subscription boxes are here",
+  "text": "Gift a year of reading from $240.",
+  "keep": false
+ },
+ {
+  "from": "StreamBarn <hello@streambarn.example>",
+  "subject": "Sorry to see you go",
+  "text": "Your plan is cancelled. You can watch until 30 April.",
+  "keep": true
+ },
+ {
+  "from": "Harbour City Council <news@harbourcity.example>",
+  "subject": "Have your say on the new park",
+  "text": "Community drop-in this Saturday.",
+  "keep": false
+ },
+ {
+  "from": "Bloom Boxes <care@bloomboxes.example>",
+  "subject": "Your next box ships Friday",
+  "text": "We will charge $59.00 to your card on Thursday. Skip or pause before then.",
+  "keep": true
+ },
+ {
+  "from": "Ridgeline Maps <noreply@ridgeline.example>",
+  "subject": "Your year in review",
+  "text": "You walked 412 km. Share your map.",
+  "keep": false
+ },
+ {
+  "from": "Copperline Bank <noreply@copperline.example>",
+  "subject": "Annual card fee",
+  "text": "Your card fee of $95.00 will be charged on 8 May.",
+  "keep": true
+ },
+ {
+  "from": "Bean & Barrow <offers@beanbarrow.example>",
+  "subject": "Free trial of our new blend with any order",
+  "text": "Just for members.",
+  "keep": false
+ },
+ {
+  "from": "Northgate Storage <admin@northgatestorage.example>",
+  "subject": "Notice of rate change, unit 114",
+  "text": "Your monthly rate will be $188 from 1 June.",
+  "keep": true
+ },
+ {
+  "from": "Library <notices@northbanklibrary.example>",
+  "subject": "The hold you placed is ready",
+  "text": "Pick up by Friday at the front desk.",
+  "keep": false
+ },
+ {
+  "from": "Larch Accounting <office@larch.example>",
+  "subject": "Invoice LA-2207",
+  "text": "Please find attached our invoice for your tax return. Payment terms 14 days.",
+  "keep": true
+ },
+ {
+  "from": "Careers at Vale <talent@vale.example>",
+  "subject": "We received your application",
+  "text": "Thanks for applying. We will be in touch.",
+  "keep": false
+ },
+ {
+  "from": "Penfold School <fees@penfold.example>",
+  "subject": "Term 2 fees",
+  "text": "Term fees are due on 12 May. See the attached statement.",
+  "keep": true
+ },
+ {
+  "from": "Account Security <security@ridgeline.example>",
+  "subject": "New sign-in from Chrome on Mac",
+  "text": "If this was you, there is nothing to do.",
+  "keep": false
+ },
+ {
+  "from": "Roadside Plus <service@roadsideplus.example>",
+  "subject": "It's time to renew",
+  "text": "Your cover ends on 21 May. Renew now for $112.",
+  "keep": true
+ },
+ {
+  "from": "The Tide Table <editor@tidetable.example>",
+  "subject": "Interest rates: hold or hike?",
+  "text": "Economists are split.",
+  "keep": false
+ },
+ {
+  "from": "Helio Solar <support@heliosolar.example>",
+  "subject": "Your free monitoring period ends soon",
+  "text": "After 30 days, monitoring is $6 a month unless you opt out.",
+  "keep": true
+ },
+ {
+  "from": "Waveform Music <discover@waveform.example>",
+  "subject": "Made for you this Friday",
+  "text": "Thirty new songs.",
+  "keep": false
+ },
+ {
+  "from": "Grove Strata <levies@grovestrata.example>",
+  "subject": "Levy reminder",
+  "text": "Our records show your administrative levy has not been received.",
+  "keep": true
+ },
+ {
+  "from": "Neighbours <post@streetgroup.example>",
+  "subject": "Lost cat on Alder Street",
+  "text": "Grey tabby, very friendly.",
+  "keep": false
+ },
+ {
+  "from": "Ticketfold <orders@ticketfold.example>",
+  "subject": "Order confirmed: 2 x The Long Bench Live",
+  "text": "Total charged $138.00 to Visa ending 8820.",
+  "keep": true
+ },
+ {
+  "from": "Hammer & Tin <news@hammertin.example>",
+  "subject": "Back in stock: the payment terminal stand",
+  "text": "From $45. Other things for your market stall.",
+  "keep": false
+ },
+ {
+  "from": "Summit VPN <billing@summitvpn.example>",
+  "subject": "Thanks for upgrading",
+  "text": "You are now on the 2 year plan, billed US$81.36 every 24 months.",
+  "keep": true
+ },
+ {
+  "from": "Conference <hello@typefest.example>",
+  "subject": "Speakers announced",
+  "text": "Early bird tickets on sale soon.",
+  "keep": false
+ },
+ {
+  "from": "Kelpie Energy <news@kelpie-rates.example>",
+  "subject": "Our prices are changing",
+  "text": "Your usage rate will go from 28.1c to 31.6c per kWh on 1 July.",
+  "keep": true
+ },
+ {
+  "from": "Charity <hello@rivercare.example>",
+  "subject": "Will you help the river?",
+  "text": "Any donation makes a difference.",
+  "keep": false
+ },
+ {
+  "from": "Fernway Gym <contracts@fernway.example>",
+  "subject": "Your freeze ends on Monday",
+  "text": "Your membership will restart and normal payments will resume.",
+  "keep": true
+ },
+ {
+  "from": "Jo Aster <jo@friends.example>",
+  "subject": "Re: Re: tent",
+  "text": "Yes! I'll bring it Thursday, no rush to give it back.",
+  "keep": false
+ },
+ {
+  "from": "Ridge Plumbing <accounts@ridgeplumbing.example>",
+  "subject": "Re: hot water",
+  "text": "Hi Robin, thanks for having us. I've attached the bill for Tuesday, cheers, Dale",
+  "keep": true
+ },
+ {
+  "from": "Weather <alerts@weather.example>",
+  "subject": "Severe thunderstorm warning",
+  "text": "Large hail is possible this afternoon.",
+  "keep": false
+ },
+ {
+  "from": "Paper & Post <hello@paperpost.example>",
+  "subject": "A note about your subscription",
+  "text": "We tried to renew your subscription but your card has expired.",
+  "keep": true
+ },
+ {
+  "from": "Survey <research@askpanel.example>",
+  "subject": "Two minutes about your bank",
+  "text": "Tell us what you think and win.",
+  "keep": false
+ },
+ {
+  "from": "Coastal Health Fund <member@coastalhealth.example>",
+  "subject": "Your premium from 1 April",
+  "text": "Your monthly premium will be $214.35, up from $203.10.",
+  "keep": true
+ },
+ {
+  "from": "Margins <post@margins.example>",
+  "subject": "You have 1 unread letter from the editor",
+  "text": "On gardens and patience.",
+  "keep": false
+ },
+ {
+  "from": "Osprey Web <domains@ospreyweb.example>",
+  "subject": "robinellery.example expires in 30 days",
+  "text": "Auto-renew is off. Renew to keep your domain.",
+  "keep": true
+ },
+ {
+  "from": "Property News <daily@propertynews.example>",
+  "subject": "Auction results: how your suburb did",
+  "text": "Clearance rate 64%.",
+  "keep": false
+ }
+]

@@ -1,0 +1,56 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-24);
+  translate: -50% 0;
+  background: var(--surface-raised);
+  border: var(--stroke-hair) solid var(--line-rule);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-14);
+  display: flex;
+  gap: var(--space-10);
+  align-items: center;
+  z-index: 20;
+  animation: toast-life 6s both;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px var(--shadow-overlay);
+}
+
+.plain {
+  padding-right: var(--space-14);
+}
+
+.toast svg {
+  color: var(--status-save);
+}
+
+.undo {
+  padding: var(--space-2) var(--space-10);
+}
+
+:global(html[data-still]) .toast {
+  animation-name: toast-still;
+}
+
+@keyframes toast-life {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  4%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes toast-still {
+  from,
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,92 @@
+.summaryLine {
+  margin-top: var(--space-6);
+  color: var(--text-secondary);
+}
+
+.sources {
+  margin-top: var(--space-24);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface-card);
+}
+
+.sourceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  padding: var(--space-16) var(--space-18);
+}
+
+.sourceRow + .sourceRow {
+  border-top: var(--stroke-hair) solid var(--line-rule);
+}
+
+.tile {
+  width: var(--layout-control);
+  height: var(--layout-control);
+  border-radius: var(--radius-row);
+  background: var(--surface-selected);
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  flex: none;
+}
+
+.meta {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.meta strong {
+  font-weight: var(--type-weight-semibold);
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--type-size-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.signerForm {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.signerInput {
+  width: 100%;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-field);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-row);
+  padding: var(--space-6) var(--space-12);
+}
+
+.needsLookHeading {
+  margin-top: 28px;
+  padding-bottom: var(--space-10);
+}
+
+.needsLookRow {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+  padding: 9px 0;
+  border-top: var(--stroke-hair) solid var(--line-rule);
+}
+
+.needsLookRow strong {
+  min-width: 90px;
+  font-weight: var(--type-weight-semibold);
+}
+
+.needsLookRow span {
+  flex: 1;
+  color: var(--text-muted);
+}

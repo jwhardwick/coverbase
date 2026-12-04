@@ -1,0 +1,14 @@
+{
+  "name": "@app/simulator",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "fastify": "5.12.8"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env --import tsx src/main.ts",
+    "dev": "node --env-file-if-exists=../../.env --inspect=127.0.0.1:9230 --experimental-network-inspection --enable-source-maps --import tsx src/main.ts"
+  }
+}

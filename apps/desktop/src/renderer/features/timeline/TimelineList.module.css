@@ -1,0 +1,137 @@
+.timeline {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  container-type: size;
+  mask-image: linear-gradient(
+    transparent,
+    black var(--above),
+    black calc(100% - var(--below)),
+    transparent
+  );
+  animation: scroll-ends linear both;
+  animation-timeline: scroll(self);
+}
+
+.empty {
+  flex: none;
+  height: 52px;
+  container-type: normal;
+}
+
+.listing {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ahead {
+  flex: none;
+  min-height: calc(100% - 81px);
+}
+
+.hasPast .ahead {
+  min-height: calc(100cqh - 81px);
+}
+
+.empty .ahead {
+  min-height: 0;
+}
+
+.run {
+  position: relative;
+}
+
+.run::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 22px;
+  bottom: var(--space-20);
+  width: var(--stroke-today);
+  background: var(--line-rule);
+}
+
+.hasPast .run::before {
+  top: 0;
+}
+
+.hint {
+  position: relative;
+  flex: none;
+  height: 23px;
+  padding: var(--space-2) 0 var(--space-4);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}
+
+.hint::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: var(--stroke-today);
+  background: var(--line-rule);
+}
+
+.laterHeading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  padding: var(--space-24) var(--space-12) var(--space-6) 44px;
+}
+
+.laterHeading::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  height: var(--stroke-hair);
+  background: var(--line-rule);
+  margin-left: var(--space-8);
+}
+
+.laterHeading small {
+  font-weight: var(--type-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.coming {
+  padding: var(--space-18) 0 0 44px;
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}
+
+.comingLink {
+  margin-left: var(--space-4);
+}
+
+.comingKbd {
+  margin-left: var(--space-4);
+}
+
+@keyframes scroll-ends {
+  from {
+    --above: 0px;
+    --below: 60px;
+  }
+  1% {
+    --above: 44px;
+  }
+  92% {
+    --below: 60px;
+  }
+  to {
+    --above: 44px;
+    --below: 0px;
+  }
+}

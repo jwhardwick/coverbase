@@ -1,0 +1,21 @@
+.kbd {
+  display: inline-block;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 var(--space-4);
+  font-family: inherit;
+  font-size: var(--type-size-micro);
+  line-height: 1;
+  text-align: center;
+  align-content: center;
+  text-box: trim-both ex alphabetic;
+  color: var(--text-muted);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-kbd);
+}
+
+.onPrimary {
+  color: var(--text-on-primary);
+  border-color: var(--text-on-primary);
+  opacity: 0.65;
+}

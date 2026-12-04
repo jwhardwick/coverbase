@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Control panel</title>
+<style>
+  :root { color-scheme: light dark; font: 14px/1.45 system-ui, sans-serif; }
+  body { max-width: 860px; margin: 0 auto; padding: 16px 20px 60px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; font-variant-numeric: tabular-nums; }
+  h2 { font-size: 13px; margin: 24px 0 6px; opacity: .65; font-weight: 600; }
+  button, select, input, textarea { font: inherit; }
+  button { padding: 4px 10px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  td { padding: 3px 12px 3px 0; vertical-align: top; } td:first-child { white-space: nowrap; width: 170px; }
+  .moment td { font-weight: 600; }
+  #note, #error { padding: 6px 10px; border-radius: 6px; background: color-mix(in srgb, orange 22%, transparent); }
+  #note:empty, #error:empty { display: none; }
+  label.on { font-weight: 600; } textarea { width: 100%; min-height: 60px; box-sizing: border-box; }
+  .add input[type=text] { flex: 1; min-width: 140px; }
+</style>
+<header><h1 id="now">…</h1><span id="status"></span></header>
+<p id="note" role="status"></p><p id="error" role="alert"></p>
+<div class="row">
+  <button type="button" data-cmd="live">Live</button><button type="button" data-cmd="play">Play ▶</button><button type="button" data-cmd="pause">Pause</button><button type="button" data-cmd="next">Next event</button>
+  <button type="button" data-skip="1">Skip a day</button><button type="button" data-skip="7">a week</button><button type="button" data-skip="30">a month</button>
+  <input type="date" id="date" aria-label="Skip to date"><button type="button" id="toDate">Skip to date</button>
+  <label><input type="checkbox" id="moments" checked> stop at moments</label>
+</div>
+<div class="row" id="reset"></div>
+<h2>Coming up</h2><table id="coming"></table>
+<h2>Replies waiting</h2><table id="replies"></table>
+<h2>Choices</h2><table id="choices"></table>
+<h2>Pay a bill</h2><div id="bills"></div>
+<h2>Add</h2>
+<form class="add" data-type="mail"><div class="row"><b>Email</b><input type="text" name="from" placeholder="Name &lt;someone@place.example&gt;" required><input type="text" name="subject" placeholder="Subject" required><input type="file" name="file" accept="application/pdf"></div><textarea name="text" placeholder="Message"></textarea><button type="submit">Add email</button></form>
+<form class="add row" data-type="payment"><b>Payment</b><input type="text" name="description" placeholder="Merchant" required><input name="dollars" placeholder="12.40" inputmode="decimal" required size="8"><button type="submit">Add payment</button></form>
+<form class="add row" data-type="document"><b>Document</b><input type="file" name="file" required><button type="submit">Drop document</button></form>
+<h2>Break something</h2><div class="row" id="faults"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const when = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const long = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const money = (c) => `$${(Math.abs(c) / 100).toFixed(2)}`;
+const NAMES = { mailDown: 'mail down', bankSlow: 'bank slow', duplicates: 'duplicates', lateMail: 'late mail', newIdOnSettle: 'new ID on settle', rateLimit: 'rate limit', modelSlow: 'model slow', modelDown: 'model down' };
+let state = null;
+
+async function post(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const answer = await r.json().catch(() => ({}));
+  $('error').textContent = r.ok ? '' : answer.error ?? 'That did not work.';
+  await refresh(true);
+  return r.ok;
+}
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function pick(options, chosen, onpick) {
+  const s = el('select', {}, ...options.map((o) => el('option', { value: o.id, textContent: o.label, selected: o.id === chosen })));
+  s.onchange = () => onpick(s.value);
+  return s;
+}
+const rows = (id, list, make, none) => $(id).replaceChildren(...(list.length ? list.map(make) : [el('tr', {}, el('td', { textContent: none, colSpan: 3 }))]));
+
+function draw() {
+  const s = state;
+  $('now').textContent = long.format(s.now);
+  $('status').textContent = `${s.mode} · ${s.connected ? `● app connected${s.caughtUp ? ', caught up' : ', working'}` : '○ app not connected'}`;
+  $('note').textContent = s.note ?? '';
+  $('moments').checked = s.stopAtMoments;
+  rows('coming', s.coming, (c) => el('tr', { className: c.moment ? 'moment' : '' }, el('td', { textContent: when.format(c.at) }), el('td', { textContent: c.title })), 'Nothing more is planned.');
+  rows('replies', s.replies, (r) => el('tr', {}, el('td', { textContent: when.format(r.at) }), el('td', { textContent: `${r.company}: ${r.rule}` }), el('td', {}, pick(r.options, r.chosen, (option) => post('/panel/reply', { id: r.id, option })))), 'None.');
+  rows('choices', s.choices, (c) => el('tr', {}, el('td', { textContent: c.company }), el('td', { textContent: c.label }), el('td', {}, pick(c.options, c.chosen, (option) => post('/panel/setting', { story: c.story, id: c.id, option })))), 'None.');
+  $('bills').replaceChildren(...(s.bills.length ? s.bills.map((b) => el('div', { className: 'row' }, `${b.label} ${money(b.cents)}`, el('button', { textContent: 'Pay', onclick: () => post('/panel/pay', { id: b.id }) }))) : ['None unpaid.']));
+  $('faults').replaceChildren(...s.allFaults.map((name) => {
+    const on = s.faults.includes(name);
+    const box = el('input', { type: 'checkbox', checked: on, onchange: () => post('/panel/fault', { name, on: box.checked }) });
+    return el('label', { className: on ? 'on' : '' }, box, ` ${NAMES[name]}`);
+  }));
+  $('reset').replaceChildren(...(s.startingPoints ? ['Reset to', ...s.startingPoints.map((p) => el('button', { textContent: p.label, onclick: () => post('/panel/reset', { id: p.id }) }))] : []));
+}
+async function refresh(force) {
+  if (!force && document.activeElement?.tagName === 'SELECT') return;
+  try {
+    const next = await (await fetch('/panel/state')).json();
+    const changed = JSON.stringify(next) !== JSON.stringify(state);
+    state = next;
+    if (changed || force) draw();
+  } catch { $('status').textContent = '○ not running'; }
+}
+const DAY = 86400000;
+document.querySelectorAll('[data-cmd]').forEach((b) => { b.onclick = () => post('/clock/command', { command: b.dataset.cmd, stopAtMoments: $('moments').checked }); });
+document.querySelectorAll('[data-skip]').forEach((b) => { b.onclick = () => post('/clock/command', { command: 'skip', to: state.now + b.dataset.skip * DAY }); });
+$('toDate').onclick = () => post('/panel/skip', { date: $('date').value });
+$('moments').onchange = () => post('/panel/moments', { on: $('moments').checked });
+const base64 = async (file) => { let s = ''; for (const b of new Uint8Array(await file.arrayBuffer())) s += String.fromCharCode(b); return btoa(s); };
+document.querySelectorAll('form.add').forEach((f) => {
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const file = d.get('file');
+    const type = f.dataset.type;
+    const body = { type };
+    if (type === 'mail') { Object.assign(body, { from: d.get('from'), subject: d.get('subject'), text: d.get('text') }); if (file?.size) body.pdf = { filename: file.name, base64: await base64(file) }; }
+    if (type === 'payment') { const n = Number(String(d.get('dollars')).replace(/[$,]/g, '')); Object.assign(body, { description: d.get('description'), cents: -Math.round(Math.abs(n) * 100) }); }
+    if (type === 'document') Object.assign(body, { filename: file.name, base64: await base64(file) });
+    if (await post('/panel/add', body)) f.reset();
+  };
+});
+refresh(); setInterval(refresh, 1000);
+</script>
+</html>

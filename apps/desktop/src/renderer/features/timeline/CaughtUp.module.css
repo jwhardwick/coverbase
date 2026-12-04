@@ -1,0 +1,59 @@
+.caughtUp {
+  width: 100%;
+  align-self: start;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 28px var(--space-20);
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--surface-card);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-card);
+}
+
+.full {
+  max-width: 560px;
+  justify-self: center;
+  margin-top: 56px;
+  background: none;
+  border: 0;
+}
+
+.badge {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-10);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--status-save-tint);
+  color: var(--status-save);
+}
+
+.badge svg {
+  scale: 1.6;
+}
+
+.title {
+  font-size: var(--type-size-heading);
+  line-height: 22px;
+  font-weight: var(--type-weight-semibold);
+  color: var(--text-primary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.showAll {
+  margin-top: var(--space-14);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}

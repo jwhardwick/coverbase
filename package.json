@@ -1,0 +1,52 @@
+{
+  "name": "basecompute-bill-takehome",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check": "npm run check:types && npm run check:biome && npm run check:guards --if-present && npm run check:private --if-present",
+    "check:types": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.renderer.json && tsc --noEmit -p tsconfig.e2e.json",
+    "check:biome": "biome check --error-on-warnings .",
+    "lint": "biome lint --error-on-warnings .",
+    "format": "biome check --write .",
+    "start": "concurrently -k -n world,app \"npm run -s start -w @app/simulator\" \"npm run -s start -w @app/desktop\"",
+    "seed:pdfs": "tsx scripts/build-pdfs.ts",
+    "icon:menu-bar": "tsx scripts/menu-bar-icon.ts",
+    "icon:app": "iconutil -c icns apps/desktop/resources/CoverBase.iconset -o apps/desktop/resources/CoverBase.icns",
+    "check:private": "tsx scripts/check-private.ts",
+    "check:guards": "tsx scripts/check-guards.ts",
+    "seed:pattern": "tsx scripts/import-pattern.ts",
+    "prepare-points": "node --env-file-if-exists=.env --import tsx scripts/prepare.ts",
+    "dev": "concurrently -k -n world,app \"npm run -s dev -w @app/simulator\" \"npm run -s dev -w @app/desktop\"",
+    "eval:agent": "node --env-file-if-exists=.env --import tsx scripts/eval-agent.ts",
+    "commitments": "tsx scripts/show-commitments.ts",
+    "eval:skim": "node --env-file-if-exists=.env --import tsx scripts/eval-skim.ts",
+    "eval:icons": "node --env-file-if-exists=.env --import tsx scripts/eval-icons.ts",
+    "ui": "npm run -s ui -w @app/desktop",
+    "ui:world": "tsx apps/desktop/playground/export.ts",
+    "test:e2e": "npm run -s build -w @app/desktop && vitest run --config e2e/vitest.config.ts",
+    "real": "tsx scripts/real.ts",
+    "real:loop": "tsx scripts/real-loop.ts",
+    "real:headless": "tsx scripts/real-headless.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@napi-rs/canvas": "1.2.1",
+    "@types/node": "26.6.11",
+    "@types/pdfkit": "0.17.7",
+    "concurrently": "10.0.7",
+    "pdfjs-dist": "6.5.438",
+    "pdfkit": "0.21.0",
+    "playwright-core": "1.65.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

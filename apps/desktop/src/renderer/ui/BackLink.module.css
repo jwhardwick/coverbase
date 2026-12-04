@@ -1,0 +1,20 @@
+.back {
+  margin-bottom: -6px;
+}
+
+.spaced {
+  margin-bottom: var(--space-18);
+}
+
+.button {
+  padding: 0;
+  font-size: var(--type-size-body);
+  color: var(--text-secondary);
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.button:hover {
+  color: var(--text-primary);
+}

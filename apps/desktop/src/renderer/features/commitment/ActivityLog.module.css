@@ -1,0 +1,57 @@
+.summary {
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-10);
+  padding: var(--space-10) 0;
+  border-top: var(--stroke-hair) solid var(--line-rule);
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary h2 {
+  padding: 0;
+}
+
+.toggle {
+  margin-left: auto;
+  color: var(--status-link);
+  font-size: var(--type-size-small);
+}
+
+.item {
+  border-top: var(--stroke-hair) solid var(--line-rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.item time {
+  color: var(--text-muted);
+}
+
+.item b {
+  font-weight: var(--type-weight-semibold);
+}
+
+.staticRow {
+  display: grid;
+  grid-template-columns: 100px 84px minmax(0, 1fr) auto;
+  gap: var(--space-16);
+  padding: 9px 0;
+  width: 100%;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.what {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--text-secondary);
+}
+
+.what[data-what="Paid"] {
+  color: var(--status-save);
+}

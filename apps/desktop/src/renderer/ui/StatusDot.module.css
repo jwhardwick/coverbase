@@ -1,0 +1,24 @@
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  display: inline-block;
+  flex: none;
+}
+
+.dot[data-tone="alert"] {
+  background: var(--status-alert);
+}
+
+.dot[data-tone="need"] {
+  background: var(--status-need-mark);
+}
+
+.dot[data-tone="save"] {
+  background: var(--status-save);
+}
+
+.dot[data-tone="busy"] {
+  background: var(--text-secondary);
+}

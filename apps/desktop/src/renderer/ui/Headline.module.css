@@ -1,0 +1,39 @@
+.topFact {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  min-width: 0;
+}
+
+.headline {
+  width: fit-content;
+  font-size: var(--type-size-heading);
+  line-height: 22px;
+  font-weight: var(--type-weight-semibold);
+  text-wrap: balance;
+}
+
+.headline[data-late="true"] {
+  color: var(--status-alert);
+}
+
+.topFact[data-good="true"] .headline {
+  font-size: var(--type-size-title);
+  line-height: 28px;
+  color: var(--status-save);
+  letter-spacing: -0.01em;
+}
+
+.lineUnder {
+  color: var(--text-secondary);
+}
+
+.topFact[data-good="true"] .lineUnder {
+  color: var(--text-primary);
+}
+
+.also {
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}

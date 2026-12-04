@@ -1,0 +1,35 @@
+.date {
+  width: var(--layout-date);
+  flex: none;
+  display: block;
+  font-size: 0;
+  line-height: 17px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.date > span {
+  display: inline-block;
+  vertical-align: top;
+  font-size: var(--type-size-small);
+}
+
+.weekday {
+  width: var(--layout-weekday);
+  margin-right: 5px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.day {
+  width: var(--layout-day);
+}
+
+.strong {
+  font-weight: var(--type-weight-semibold);
+}
+
+.strong > :not(:first-child) {
+  color: var(--text-primary);
+}

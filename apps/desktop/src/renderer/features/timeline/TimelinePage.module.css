@@ -1,0 +1,130 @@
+.page {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--card-w);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--space-20);
+  padding: var(--head) var(--space-24) var(--space-24);
+  max-width: 1128px;
+  margin-inline: auto;
+}
+
+.page[data-empty="true"] {
+  grid-template-rows: auto auto 1fr;
+}
+
+.top {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--card-w);
+  column-gap: var(--space-20);
+  align-items: center;
+  padding-bottom: var(--space-14);
+  -webkit-app-region: drag;
+}
+
+.top::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 28px;
+  bottom: -22px;
+  width: var(--stroke-today);
+  background: var(--line-rule);
+}
+
+.hasPast .top::before {
+  bottom: -44px;
+}
+
+.status {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  max-width: 100%;
+}
+
+.here {
+  grid-column: 1;
+  grid-row: 1;
+  height: var(--layout-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.brand {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.brand > svg {
+  flex: 0 0 var(--layout-rail);
+}
+
+.brand h1 {
+  padding-left: var(--space-12);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.pick {
+  display: flex;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--control-track);
+}
+
+.pickButton {
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-4) var(--space-10);
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.pickButton[aria-pressed="true"] {
+  background: var(--control-selected);
+  color: var(--text-primary);
+  box-shadow:
+    0 0 0 var(--stroke-hair) var(--line-rule),
+    0 1px 2px var(--shadow-control);
+}
+
+.pickButton:focus-visible {
+  outline-offset: -2px;
+}
+
+.column {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page[data-empty="true"] .column {
+  height: auto;
+}
+
+.side {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.emptyCaughtUp {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}

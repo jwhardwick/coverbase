@@ -1,0 +1,145 @@
+.screen {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-20);
+  padding: 0 var(--space-40);
+  text-align: center;
+}
+
+.opening,
+.finished {
+  max-width: 440px;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.finished {
+  animation: shown 2s both;
+}
+
+.does {
+  margin: calc(var(--space-8) * -1) 0 0;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.counts {
+  display: flex;
+  gap: var(--space-40);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.countItem {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  min-width: 96px;
+}
+
+.countItem dd {
+  position: relative;
+  margin: 0;
+  font-size: var(--type-size-title);
+  line-height: 28px;
+  font-weight: var(--type-weight-semibold);
+  color: var(--text-primary);
+  counter-reset: n var(--n);
+  transition: --n 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.countItem dd::after {
+  content: counter(n) / "";
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.countItem dt {
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}
+
+.changing {
+  display: grid;
+  width: 100%;
+  max-width: 440px;
+}
+
+.line {
+  grid-area: 1 / 1;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}
+
+.line[data-trouble="true"] {
+  color: var(--status-alert);
+}
+
+.now {
+  animation: shown 2s both;
+}
+
+.was {
+  animation: gone 0.4s both;
+}
+
+:global(html[data-still]) .finished,
+:global(html[data-still]) .now {
+  animation-name: held;
+}
+
+:global(html[data-still]) .was {
+  animation-name: hidden;
+}
+
+:global(html[data-still]) .countItem dd {
+  transition: none;
+}
+
+@keyframes shown {
+  from {
+    opacity: 0;
+  }
+  20%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gone {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes held {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hidden {
+  from,
+  to {
+    opacity: 0;
+  }
+}

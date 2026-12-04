@@ -1,0 +1,14 @@
+{
+  "name": "@app/bridge",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": {
+    "fastify": "5.12.8",
+    "imapflow": "2.11.0",
+    "mailparser": "3.14.5"
+  },
+  "devDependencies": {
+    "@types/mailparser": "3.9.0"
+  }
+}

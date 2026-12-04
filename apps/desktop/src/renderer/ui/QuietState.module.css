@@ -1,0 +1,6 @@
+.state {
+  background: var(--surface-field);
+  border-radius: var(--radius-row);
+  padding: var(--space-6) var(--space-10);
+  color: var(--text-secondary);
+}

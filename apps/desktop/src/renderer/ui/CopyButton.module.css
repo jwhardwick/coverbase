@@ -1,0 +1,79 @@
+.copy {
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  padding: 1px var(--space-8);
+  margin: -2px 0;
+}
+
+.copy[data-done="true"] {
+  animation: copied 1.4s both;
+}
+
+.icons {
+  display: grid;
+  flex: none;
+}
+
+.icons > svg {
+  grid-area: 1 / 1;
+  color: var(--text-muted);
+}
+
+.icons > :last-child {
+  opacity: 0;
+  color: var(--text-primary);
+}
+
+.copy[data-done="true"] .icons > :first-child {
+  opacity: 0;
+  animation: copied-out 1.4s both;
+}
+
+.copy[data-done="true"] .icons > :last-child {
+  opacity: 1;
+  animation: copied-in 1.4s both;
+}
+
+:global(html[data-still]) .copy[data-done="true"] {
+  animation-name: copied-still;
+}
+
+:global(html[data-still]) .copy[data-done="true"] .icons > svg {
+  animation: none;
+}
+
+@keyframes copied {
+  0%,
+  70% {
+    border-color: var(--text-primary);
+  }
+}
+
+@keyframes copied-out {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes copied-in {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes copied-still {
+  from,
+  to {
+    border-color: var(--text-primary);
+  }
+}

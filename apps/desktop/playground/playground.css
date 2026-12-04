@@ -1,0 +1,27 @@
+#root {
+  height: calc(100% - 40px);
+}
+#controls {
+  height: 40px;
+  border-top: 1px dashed var(--line-rule);
+  background: var(--surface-window);
+}
+.controls {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: var(--type-size-small);
+  color: var(--text-muted);
+}
+.controls b {
+  width: 84px;
+  color: var(--text-primary);
+}
+.controls input[type="range"] {
+  width: 260px;
+}
+.controls button {
+  padding: 1px 8px;
+}

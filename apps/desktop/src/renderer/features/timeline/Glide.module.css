@@ -1,0 +1,25 @@
+.glide {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--layout-row);
+  pointer-events: none;
+  transition: transform 0.22s var(--settle);
+}
+
+.surface {
+  position: absolute;
+  inset: 0 0 0 var(--layout-rail);
+  background: var(--surface-selected);
+  box-shadow: inset 0 0 0 var(--stroke-hair) var(--line-strong);
+  border-radius: var(--radius-row);
+}
+
+:global(html[data-still]) .glide {
+  transition: none;
+}
+
+[data-listing="true"]:has([data-bill][data-open="true"]:focus-visible)
+  .surface {
+  outline: 2px solid var(--text-primary);
+  outline-offset: -2px;
+}

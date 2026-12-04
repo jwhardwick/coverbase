@@ -1,0 +1,110 @@
+.mailbox {
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-row);
+}
+
+.boxToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.boxToggle > span:not(.toggleLabel) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toggleLabel {
+  font-size: var(--type-size-small);
+  color: var(--status-link);
+}
+
+.logToggle {
+  display: grid;
+  grid-template-columns: 100px 84px minmax(0, 1fr) auto;
+  gap: var(--space-16);
+  padding: 9px 0;
+  width: 100%;
+  text-align: left;
+  color: var(--text-secondary);
+  border: 0;
+  border-radius: 0;
+}
+
+.logToggle:hover > :nth-child(3),
+.logToggle[aria-expanded="true"] > :nth-child(3) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.letter {
+  padding: var(--space-12) var(--space-16);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-row);
+  background: var(--surface-card);
+  animation: fade-in-up 0.2s;
+  overflow-wrap: anywhere;
+  -webkit-app-region: no-drag;
+}
+
+.logLetter {
+  margin: var(--space-2) 0 var(--space-12) 200px;
+}
+
+.boxLetter {
+  margin: 0;
+  border: 0;
+  border-top: var(--stroke-hair) solid var(--line-rule);
+  border-radius: 0 0 var(--radius-row) var(--radius-row);
+  background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+}
+
+.inlineLetter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+:global(html[data-still]) .letter {
+  animation: none;
+}
+
+.words {
+  white-space: pre-wrap;
+  margin: var(--space-8) 0 0;
+  max-height: 420px;
+  overflow: auto;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.inlineLetter .words {
+  max-height: 240px;
+}
+
+.empty {
+  color: var(--text-muted);
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

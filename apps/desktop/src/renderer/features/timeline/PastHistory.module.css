@@ -1,0 +1,25 @@
+.past {
+  flex: none;
+  position: relative;
+}
+
+.past::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: var(--stroke-today);
+  background: var(--line-rule);
+}
+
+.past > * {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.year {
+  height: var(--layout-year);
+  padding: 15px 0 0 44px;
+  font-weight: var(--type-weight-semibold);
+}

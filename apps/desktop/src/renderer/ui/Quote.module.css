@@ -1,0 +1,41 @@
+.list {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.quote {
+  margin: 0;
+  padding-left: var(--space-12);
+  border-left: var(--stroke-today) solid var(--line-rule);
+  min-width: 0;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--type-family-serif);
+  font-size: var(--type-size-body);
+  line-height: 1.45;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.quote figcaption {
+  margin-top: var(--space-4);
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-muted);
+}
+
+.cite {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.cite:hover {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

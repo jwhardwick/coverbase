@@ -1,0 +1,64 @@
+.actions {
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.more:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel {
+  padding: var(--space-12);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: 10px;
+  background: var(--surface-field);
+  animation: fade-in-up 0.2s;
+  display: grid;
+  gap: var(--space-10);
+}
+
+.letterPanel {
+  padding: 0;
+  border: 0;
+  background: none;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+:global(html[data-still]) .panel {
+  animation: none;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.backButton {
+  padding: var(--space-2) var(--space-8);
+  height: auto;
+}
+
+.backKbd {
+  margin-left: var(--space-4);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

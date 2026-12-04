@@ -1,0 +1,29 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.lengths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-8);
+}
+
+.warning {
+  padding-left: var(--space-12);
+  border-left: var(--stroke-today) solid var(--line-rule);
+  font-family: var(--type-family-serif);
+}
+
+.cite {
+  font-family: var(--type-family-sans);
+  font-size: var(--type-size-small);
+  color: var(--text-muted);
+  margin-left: var(--space-6);
+  font-style: normal;
+}
+
+.late {
+  color: var(--status-need);
+}

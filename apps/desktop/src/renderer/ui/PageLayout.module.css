@@ -1,0 +1,38 @@
+.page {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-gutter: stable both-edges;
+  padding: var(--head) var(--space-40) 60px;
+  mask-image: linear-gradient(
+    transparent,
+    black var(--above),
+    black calc(100% - var(--below)),
+    transparent
+  );
+  animation: scroll-ends linear both;
+  animation-timeline: scroll(self);
+}
+
+.page > * {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+@keyframes scroll-ends {
+  from {
+    --above: 0px;
+    --below: 60px;
+  }
+  1% {
+    --above: 44px;
+  }
+  92% {
+    --below: 60px;
+  }
+  to {
+    --above: 44px;
+    --below: 0px;
+  }
+}
