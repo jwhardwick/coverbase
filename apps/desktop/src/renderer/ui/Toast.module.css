@@ -6,7 +6,7 @@
   background: var(--surface-raised);
   border: var(--stroke-hair) solid var(--line-rule);
   color: var(--text-primary);
-  border-radius: 9px;
+  border-radius: var(--radius-inset);
   padding: var(--space-8) var(--space-8) var(--space-8) var(--space-14);
   display: flex;
   gap: var(--space-10);

@@ -1,31 +1,101 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import type { Action } from '../../../core/commitments/actions.ts';
 import type { Commitment } from '../../../core/commitments/build.ts';
-import type { Length } from '../../../core/commitments/snooze.ts';
 import { signed } from '../../../present/copy.ts';
-import { away, comesBack, money, onDay } from '../../../present/format.ts';
+import {
+  away,
+  capital,
+  comesBack,
+  money,
+  onDay,
+  onDayFor,
+} from '../../../present/format.ts';
 import { letterFor } from '../../../present/letters.ts';
 import { paymentsOf } from '../../../present/rows.ts';
+import { isTyping } from '../../hooks/keys.ts';
+import { useKeybindings } from '../../hooks/useKeybindings.ts';
 import { useBoard, useDeskActions, useView } from '../../state/desk.tsx';
 import { Button } from '../../ui/Button.tsx';
-import { Kbd } from '../../ui/Kbd.tsx';
 import styles from './ActionPanel.module.css';
 import { LetterComposer } from './LetterComposer.tsx';
 
 type Of<K extends Action['kind']> = Extract<Action, { kind: K }>;
 
-export const LENGTH_KEYS: Record<Length['label'], string> = {
-  'This payment': '1',
-  'Next payment': '2',
-  '3 months': '3',
-  '12 months': '4',
-  'Until it changes': '5',
-  Tomorrow: '1',
-  '3 days': '2',
-  '1 week': '3',
-};
-
 const bare = (url: string): string => url.replace(/^https?:\/\//, '');
+
+function SnoozeOptions({
+  action,
+  now,
+  onSnooze,
+}: {
+  action: Of<'snooze'>;
+  now: number;
+  onSnooze: (a: Of<'snooze'>, i: number) => void;
+}) {
+  const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLFieldSetElement>(null);
+  const count = action.lengths.length;
+  const index = Math.min(active, Math.max(0, count - 1));
+
+  const moveTo = (next: number) => {
+    if (count === 0) return;
+    const clamped = Math.max(0, Math.min(count - 1, next));
+    setActive(clamped);
+    listRef.current
+      ?.querySelectorAll<HTMLButtonElement>('button')
+      [clamped]?.focus({ preventScroll: true });
+  };
+
+  useKeybindings('panel', (e) => {
+    if (isTyping(e)) return false;
+    if (document.activeElement?.closest('[data-timeline]')) return false;
+    const inList = listRef.current?.contains(document.activeElement) ?? false;
+    if (e.key === 'ArrowDown') {
+      moveTo(inList ? index + 1 : index);
+      return true;
+    }
+    if (e.key === 'ArrowUp') {
+      moveTo(inList ? index - 1 : index);
+      return true;
+    }
+    if (e.key === 'Home') {
+      moveTo(0);
+      return true;
+    }
+    if (e.key === 'End') {
+      moveTo(count - 1);
+      return true;
+    }
+    return false;
+  });
+
+  return (
+    <fieldset
+      ref={listRef}
+      className={styles.lengths}
+      data-lengths="true"
+      aria-label="Snooze until"
+    >
+      {action.lengths.map((l, i) => (
+        <button
+          type="button"
+          key={l.label}
+          className={styles.snoozeOption}
+          tabIndex={i === index ? 0 : -1}
+          onFocus={() => setActive(i)}
+          onClick={() => onSnooze(action, i)}
+        >
+          <span>{l.label}</span>
+          <span className={styles.snoozeWhen}>
+            {l.until === null
+              ? capital(comesBack(null, now))
+              : onDayFor(l.until, now)}
+          </span>
+        </button>
+      ))}
+    </fieldset>
+  );
+}
 
 export function ActionPanel({
   c,
@@ -52,22 +122,7 @@ export function ActionPanel({
 
   switch (action.kind) {
     case 'snooze':
-      return (
-        <div className={styles.lengths} data-lengths="true">
-          {action.lengths.map((l, i) => (
-            <Button
-              variant="chip"
-              key={l.label}
-              onClick={() => onSnooze(action, i)}
-            >
-              <span>
-                {l.label} <Kbd>{LENGTH_KEYS[l.label]}</Kbd>
-              </span>
-              <small>{comesBack(l.until, now)}</small>
-            </Button>
-          ))}
-        </div>
-      );
+      return <SnoozeOptions action={action} now={now} onSnooze={onSnooze} />;
     case 'cancel':
       return (
         <>

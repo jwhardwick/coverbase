@@ -64,7 +64,11 @@ test('going up past the first bill goes into what was paid, and back', async () 
     /^Paid on /,
   );
   expect(await k.ui.card().locator('[data-actions]').count()).toBe(0);
-  expect(await k.ui.page.locator('[data-step]').innerText()).toContain('Paid');
+  expect(await k.ui.page.locator('[data-step]').count()).toBe(0);
+  expect(await k.ui.page.locator('[data-key="hint"]').innerText()).toBe(
+    'Scroll up for paid history',
+  );
+  expect(await k.ui.page.locator('kbd').count()).toBe(0);
   await k.ui.press('ArrowUp', 'ArrowUp');
   expect(await k.ui.open()).toBe(past.at(-3));
   await k.ui.press('ArrowDown', 'ArrowDown', 'ArrowDown');
@@ -120,9 +124,11 @@ test('showing only what needs the person hides the rest, and arrows go through w
   expect(await k.ui.open()).toBe(rows[1]);
 });
 
-test('upcoming lists the next payment of each commitment, without what was paid or what is finished, and u and e go there and back', async () => {
+test('upcoming lists the next payment of each commitment, without what was paid or what is finished', async () => {
   const all = await k.ui.rows();
-  await k.ui.press('u');
+  await k.ui.page
+    .locator('[data-pick] button', { hasText: 'Upcoming' })
+    .click();
   expect(
     await k.ui.page
       .locator('[data-pick] button[aria-pressed="true"]')
@@ -138,7 +144,9 @@ test('upcoming lists the next payment of each commitment, without what was paid 
   expect(at).toBeGreaterThanOrEqual(0);
   await k.ui.press('ArrowDown');
   expect(await k.ui.open()).toBe(rows[Math.min(at + 1, rows.length - 1)]);
-  await k.ui.press('e');
+  await k.ui.page
+    .locator('[data-pick] button', { hasText: 'Everything' })
+    .click();
   await expect.poll(() => k.ui.rows()).toEqual(all);
 });
 
@@ -164,16 +172,20 @@ const title = () => k.ui.page.locator('[data-page] h1').allInnerTexts();
 const back = () =>
   k.ui.page.getByRole('button', { name: 'Back to the timeline' });
 
-test('the parts of a card move to its page, and going back gives the same card, already open', async () => {
+test('the card header opens the commitment with moving parts, no footer, and keyboard access', async () => {
   const all = ['actions', 'headline', 'mark', 'name'];
   await k.ui.row('Fernlink').click();
   await k.ui.open();
-  expect(
-    await moved(() =>
-      k.ui.page.getByRole('button', { name: /^Expand/ }).click(),
-    ),
-  ).toEqual(all);
+  const head = k.ui.card().locator('[data-card-head]');
+  expect(await head.getAttribute('title')).toBe('Open Fernlink');
+  expect(await k.ui.card().locator('footer').count()).toBe(0);
+  expect(await k.ui.card().locator('[aria-haspopup="menu"]').count()).toBe(0);
+  expect(await moved(() => head.click())).toEqual(all);
   expect(await title()).toEqual(['Fernlink']);
+  expect(await k.ui.page.locator('kbd').count()).toBe(0);
+  expect(
+    await k.ui.page.locator('[data-page] [aria-haspopup="menu"]').count(),
+  ).toBe(1);
   const parts = await moved(async () => {
     await back().click();
     await k.ui.card().waitFor();
@@ -181,20 +193,53 @@ test('the parts of a card move to its page, and going back gives the same card, 
   expect(parts).toEqual(all);
   expect(await k.ui.open()).toBe('Fernlink');
   expect(await k.ui.lit()).toEqual(['Fernlink']);
+
+  await head.focus();
+  await k.ui.press('Enter');
+  await expect.poll(title).toEqual(['Fernlink']);
+  await k.ui.press('Escape');
+  await k.ui.card().waitFor();
 });
 
-test('a snooze is opened, left, picked by its number, and undone', async () => {
+test('a snooze is opened, navigated with arrows, backed out with Esc, picked with Enter, and undone', async () => {
+  await k.ui.row('Northbank City Council').click();
+  await k.ui.card().locator('[data-kind="snooze"]').click();
+  const options = k.ui.card().locator('[data-lengths] button');
+  await options.first().waitFor();
+  expect(await k.ui.card().locator('kbd').count()).toBe(0);
+  expect(
+    await options.evaluateAll((els) =>
+      els.map((e) => [
+        (e.children[0] as HTMLElement).innerText,
+        (e.children[1] as HTMLElement).innerText,
+      ]),
+    ),
+  ).toEqual([
+    ['Tomorrow', 'Fri 20 Mar'],
+    ['3 days', 'Sun 22 Mar'],
+    ['1 week', 'Thu 26 Mar'],
+  ]);
+  expect(
+    await options.evaluateAll((els) =>
+      els.map((e) => (e as HTMLElement).tabIndex),
+    ),
+  ).toEqual([0, -1, -1]);
+  await k.ui.press('ArrowDown');
+  expect(await k.ui.open()).toBe('Northbank City Council');
+  expect(
+    await options.evaluateAll((els) =>
+      els.map((e) => (e as HTMLElement).tabIndex),
+    ),
+  ).toEqual([-1, 0, -1]);
+  await k.ui.press('Escape');
+  expect(await k.ui.card().locator('[data-panel]').count()).toBe(0);
+
   await k.ui.row('Waveform Music').click();
   const note = () =>
     k.ui.row('Waveform Music').locator('[data-note]').allInnerTexts();
-  await k.ui.press('s');
+  await k.ui.card().locator('[data-kind="snooze"]').click();
   await k.ui.card().locator('[data-lengths]').waitFor();
-  expect(
-    await k.ui.card().locator('[data-lengths] kbd').allInnerTexts(),
-  ).toEqual(['2', '3', '4', '5']);
-  await k.ui.press('Escape');
-  expect(await k.ui.card().locator('[data-panel]').count()).toBe(0);
-  await k.ui.press('s', '5');
+  await k.ui.press('End', 'Enter');
   await expect.poll(note).toEqual(['· snoozed']);
   await k.ui.page.locator('[data-toast] button').click();
   await expect.poll(note).toEqual(['· new']);
@@ -205,7 +250,7 @@ test('archiving takes a commitment off the list for good, the rows below slide u
   const [second, third] = [rows[1]!, rows[2]!];
   await k.ui.row(second).click();
   await expect.poll(() => k.ui.open()).toBe(second);
-  await k.ui.press('d');
+  await k.ui.card().locator('[data-kind="archive"]').click();
   await expect.poll(animated, { interval: 20 }).toContainEqual([third, 'move']);
   expect(await k.ui.rows()).toEqual(rows.filter((r) => r !== second));
   expect(await k.ui.open()).toBe(third);
@@ -220,7 +265,7 @@ test('archiving the last row opens the one before it, not the first', async () =
   const rows = await k.ui.rows();
   await k.ui.row(rows.at(-1)!).click();
   await expect.poll(() => k.ui.open()).toBe(rows.at(-1));
-  await k.ui.press('d');
+  await k.ui.card().locator('[data-kind="archive"]').click();
   await expect.poll(() => k.ui.rows()).toEqual(rows.slice(0, -1));
   expect(await k.ui.open()).toBe(rows.at(-2));
   await k.ui.page.locator('[data-toast] button').click();
@@ -230,14 +275,15 @@ test('archiving the last row opens the one before it, not the first', async () =
 test('when nothing is left that needs the person, it says they are caught up', async () => {
   for (let left = await k.ui.waiting(); left > 0; left--) {
     const was = await k.ui.open();
-    if (
-      await k.ui
-        .card()
-        .locator('[data-buttons] button', { hasText: 'Mark as paid' })
-        .count()
-    )
-      await k.ui.press('p');
-    else await k.ui.press('s', '5');
+    const paidButton = k.ui
+      .card()
+      .locator('[data-buttons] button', { hasText: 'Mark as paid' });
+    if (await paidButton.count()) {
+      await paidButton.click();
+    } else {
+      await k.ui.card().locator('[data-kind="snooze"]').click();
+      await k.ui.card().locator('[data-lengths] button').last().click();
+    }
     await expect.poll(() => k.ui.waiting()).toBe(left - 1);
     await expect.poll(() => k.ui.open()).not.toBe(was);
   }

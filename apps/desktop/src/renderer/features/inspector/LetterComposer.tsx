@@ -127,11 +127,10 @@ export function LetterComposer({
           className={styles.sendButton}
           data-kind="send"
           disabled={!ready}
-          shortcut={sending ? undefined : '⌘↵'}
           onClick={send}
         >
           {sending ? (
-            <span>
+            <span className={styles.sending}>
               <i className={styles.spin} />
               {letterGoes.sending}
             </span>
@@ -143,12 +142,7 @@ export function LetterComposer({
         </Button>
         {!sending && (
           <div className={styles.discardRow}>
-            <Button
-              variant="secondary"
-              data-kind="discard"
-              shortcut="esc"
-              onClick={onDiscard}
-            >
+            <Button variant="secondary" data-kind="discard" onClick={onDiscard}>
               {letterGoes.discard}
             </Button>
           </div>

@@ -53,8 +53,6 @@ export const upTo = (by: Money | null, to: Money): string =>
     ? `Found a price of ${money(to)}`
     : `Found a rise of ${money(by)}`;
 
-export const expand = { label: 'Expand', title: 'Everything about it (→)' };
-
 export const theCase = {
   title: 'The case so far',
   asked: (a: Asked) =>

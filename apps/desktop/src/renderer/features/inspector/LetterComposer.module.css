@@ -93,6 +93,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.sending {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
 .spin {
   width: var(--space-10);
   height: var(--space-10);

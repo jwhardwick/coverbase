@@ -18,12 +18,6 @@ export type TimelineSnapshot = {
   paid: Map<string, string | null>;
 };
 
-export const SHOWN_BY: Partial<Record<string, Shows>> = {
-  n: 'needs',
-  u: 'upcoming',
-  e: 'everything',
-};
-
 export const isComing = (c: Commitment): boolean =>
   c.record.next !== null &&
   c.record.state !== 'closed' &&

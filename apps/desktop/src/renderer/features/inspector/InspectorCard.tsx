@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Action } from '../../../core/commitments/actions.ts';
 import type { Commitment } from '../../../core/commitments/build.ts';
 import type { Board } from '../../../core/view.ts';
-import { expand, letterGoes } from '../../../present/copy.ts';
+import { letterGoes } from '../../../present/copy.ts';
 import { type Fact, rowsOf, type Top, topOf } from '../../../present/facts.ts';
 import {
   away,
@@ -27,8 +27,8 @@ import { useBoard, useDeskActions } from '../../state/desk.tsx';
 import { Button } from '../../ui/Button.tsx';
 import { CopyButton } from '../../ui/CopyButton.tsx';
 import { Headline } from '../../ui/Headline.tsx';
-import { SentIcon } from '../../ui/Icons.tsx';
-import { EditableLogo } from '../../ui/Logo.tsx';
+import { ChevronIcon, SentIcon } from '../../ui/Icons.tsx';
+import { Logo } from '../../ui/Logo.tsx';
 import { QuietState } from '../../ui/QuietState.tsx';
 import { QuoteList, sourcesOf } from '../../ui/Quote.tsx';
 import { Words } from '../commitment/MailViewer.tsx';
@@ -39,15 +39,9 @@ const YEAR = 365 * 24 * 3600_000;
 
 export function InspectorCard({
   row,
-  at,
-  of,
-  onStep,
   className,
 }: {
   row: Row;
-  at: number;
-  of: number;
-  onStep: (by: number) => void;
   className?: string;
 }) {
   const board = useBoard();
@@ -69,14 +63,19 @@ export function InspectorCard({
       className={cx(styles.card, composing && styles.composing, className)}
       data-card="true"
     >
-      <header className={styles.header}>
-        <EditableLogo c={c} size="panel" style={part(c.id, 'mark')} />
-        <div className={styles.who} data-who="true">
-          <strong style={part(c.id, 'name')} title={c.company}>
-            {c.company}
-          </strong>
+      <button
+        type="button"
+        className={styles.header}
+        data-card-head="true"
+        title={`Open ${c.company}`}
+        aria-label={`Open ${c.company}`}
+        onClick={() => openCommitment(c.id)}
+      >
+        <Logo c={c} size="panel" style={part(c.id, 'mark')} />
+        <span className={styles.who} data-who="true">
+          <strong style={part(c.id, 'name')}>{c.company}</strong>
           <small>{kind(c, card)}</small>
-        </div>
+        </span>
         {paidRow ? (
           <span className={styles.amount} data-amount="true">
             {money(row.payment.money)}
@@ -84,7 +83,8 @@ export function InspectorCard({
         ) : (
           <Amount c={c} />
         )}
-      </header>
+        <ChevronIcon className={styles.chevron} />
+      </button>
       <div
         className={cx(styles.inside, !paidRow && styles.withActions)}
         data-scroll-region="true"
@@ -117,35 +117,6 @@ export function InspectorCard({
           onOpenChange={handleOpenChange}
         />
       )}
-      <footer className={styles.step} data-step="true">
-        <Button
-          variant="icon"
-          onClick={() => onStep(-1)}
-          aria-label="Previous"
-          title="Previous (↑)"
-        >
-          ↑
-        </Button>
-        <small>{paidRow ? 'Paid' : at < 0 ? '' : `${at + 1} of ${of}`}</small>
-        <Button
-          variant="icon"
-          onClick={() => onStep(1)}
-          aria-label="Next"
-          title="Next (↓)"
-        >
-          ↓
-        </Button>
-        <span className={styles.push} />
-        <Button
-          variant="secondary"
-          className={styles.open}
-          shortcut="→"
-          onClick={() => openCommitment(c.id)}
-          title={expand.title}
-        >
-          {expand.label}
-        </Button>
-      </footer>
     </article>
   );
 }

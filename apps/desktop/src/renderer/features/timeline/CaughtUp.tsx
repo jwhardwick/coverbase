@@ -5,7 +5,6 @@ import { cx } from '../../hooks/cx.ts';
 import { useBoard } from '../../state/desk.tsx';
 import { Button } from '../../ui/Button.tsx';
 import { CheckIcon } from '../../ui/Icons.tsx';
-import { Kbd } from '../../ui/Kbd.tsx';
 import styles from './CaughtUp.module.css';
 
 export type AddedSummary = {
@@ -73,7 +72,7 @@ export function CaughtUp({
           className={styles.showAll}
           onClick={onShowEverything}
         >
-          Show everything <Kbd>e</Kbd>
+          Show everything
         </Button>
       )}
     </section>

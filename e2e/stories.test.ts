@@ -27,7 +27,7 @@ test('Marlo: a trial is cancelled on their page, confirmed, and no charge lands'
     /Then \$169\.00 a year\. Cancel by Fri,? 20 Mar,? 11:00\s*am/,
   );
 
-  await k.ui.press('x');
+  await k.ui.card().locator('[data-kind="cancel"]').click();
   await button('Open their page').click();
   await expect
     .poll(() => k.ui.opened())
@@ -73,7 +73,7 @@ const challenged = async () => {
   expect(await text()).toMatch(
     /From \$412\.60 last year to \$495\.10, up 20\.0%/,
   );
-  await k.ui.press('c');
+  await k.ui.card().locator('[data-kind="challenge"]').click();
   expect(await letter().inputValue()).toMatch(
     /TW-4471902.*\$412\.60 to \$495\.10/s,
   );
@@ -156,7 +156,7 @@ test('Tallowwood: a letter is sent once it is approved, waits, and is answered w
   );
   expect(
     await k.ui.card().locator('[data-buttons] button').first().innerText(),
-  ).toMatch(/^Accept \$451\.00\s+a$/);
+  ).toBe('Accept $451.00');
   expect(await kinds()).toEqual(['snooze', 'reply', 'cancel', 'archive']);
 
   await k.ui.press('ArrowRight');
@@ -197,7 +197,7 @@ test('Tallowwood: a letter is sent once it is approved, waits, and is answered w
 
   await k.ui.press('ArrowLeft');
   await see(TALLOWWOOD);
-  await k.ui.press('a');
+  await k.ui.card().locator('[data-kind="snooze"]').click();
   await expect.poll(() => look(TALLOWWOOD)).toBe('fine');
   await see(TALLOWWOOD);
   await k.ui.press('ArrowRight');
@@ -220,7 +220,7 @@ test('Council rates: exact payment details, marked paid, then shown by the bank'
   await expect.poll(() => look(rates)).toBe('late');
   await see(rates);
   expect(await headline()).toBe('5 days overdue');
-  await k.ui.press('p');
+  await k.ui.card().locator('[data-kind="paid"]').click();
   await expect.poll(() => look(rates)).toBe('quiet');
   expect(await k.ui.rows()).toContain(rates);
   await see(rates);

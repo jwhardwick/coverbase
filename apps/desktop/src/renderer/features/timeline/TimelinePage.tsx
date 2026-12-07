@@ -25,7 +25,6 @@ import {
   type Place,
   paidKeys,
   reconcilePlace,
-  SHOWN_BY,
   type Shows,
   staysHeld,
   type TimelineSnapshot,
@@ -150,10 +149,6 @@ export function TimelinePage({
       openCommitment(row.c.id);
       return true;
     }
-    if (e.key in SHOWN_BY && !e.repeat) {
-      choose(SHOWN_BY[e.key]!);
-      return true;
-    }
     return false;
   });
 
@@ -240,14 +235,7 @@ export function TimelinePage({
           className={styles.emptyCaughtUp}
         />
       ) : row ? (
-        <InspectorCard
-          key={row.key}
-          row={row}
-          at={rows.findIndex((r) => r.key === row.key)}
-          of={rows.length}
-          onStep={step}
-          className={styles.side}
-        />
+        <InspectorCard key={row.key} row={row} className={styles.side} />
       ) : (
         <CaughtUp due={due} added={added} className={styles.side} />
       )}

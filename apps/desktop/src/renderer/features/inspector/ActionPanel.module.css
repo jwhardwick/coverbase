@@ -4,10 +4,50 @@
   gap: var(--space-8);
 }
 
+.chips button {
+  background: var(--surface-card);
+}
+
 .lengths {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.snoozeOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  height: var(--layout-control);
+  padding: 0 var(--space-12);
+  background: var(--surface-card);
+  border: var(--stroke-hair) solid var(--line-rule);
+  border-radius: var(--radius-control);
+  font-weight: var(--type-weight-medium);
+  text-align: left;
+}
+
+.snoozeOption:hover {
+  border-color: var(--line-strong);
+}
+
+.snoozeOption > span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+
+.snoozeWhen {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--type-size-small);
+  font-weight: var(--type-weight-regular);
+  font-variant-numeric: tabular-nums;
 }
 
 .warning {

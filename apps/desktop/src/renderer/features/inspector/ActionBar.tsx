@@ -10,9 +10,8 @@ import { part } from '../../hooks/motion.ts';
 import { useKeybindings } from '../../hooks/useKeybindings.ts';
 import { useBoard, useDeskActions, useUnsent } from '../../state/desk.tsx';
 import { Button } from '../../ui/Button.tsx';
-import { Kbd } from '../../ui/Kbd.tsx';
 import styles from './ActionBar.module.css';
-import { ActionPanel, LENGTH_KEYS } from './ActionPanel.tsx';
+import { ActionPanel } from './ActionPanel.tsx';
 import { unsentOf } from './LetterComposer.tsx';
 
 type Of<K extends Action['kind']> = Extract<Action, { kind: K }>;
@@ -26,18 +25,6 @@ const LABELS: Record<Action['kind'], string> = {
   fix: 'Fix payment',
   open: 'Open source',
 };
-
-const KEYS: Record<Action['kind'], string> = {
-  snooze: 's',
-  cancel: 'x',
-  paid: 'p',
-  challenge: 'c',
-  reply: 'r',
-  fix: 'f',
-  open: 'o',
-};
-
-const ARCHIVE_KEY = 'd';
 
 export function ActionBar({
   c,
@@ -109,8 +96,6 @@ export function ActionBar({
   const right = looksRight(c);
   const quiet = () => act(c, right!, fresh.said);
   const lead = right ? 0 : 1;
-  const keyOf = (a: Action) =>
-    accept && a.kind === 'snooze' ? 'a' : KEYS[a.kind];
   const labelOf = (a: Action) =>
     accept && a.kind === 'snooze' ? `Accept ${money(accept)}` : LABELS[a.kind];
 
@@ -137,18 +122,15 @@ export function ActionBar({
       close();
       return true;
     }
-    if (e.repeat || isTyping(e)) return false;
-    const i =
-      action?.kind === 'snooze'
-        ? action.lengths.findIndex((l) => LENGTH_KEYS[l.label] === e.key)
-        : -1;
-    const pressed = actions.find((a) => keyOf(a) === e.key);
-    if (action?.kind === 'snooze' && i >= 0) snooze(action, i);
-    else if (right && e.key === 'a') quiet();
-    else if (!action && e.key === ARCHIVE_KEY) archive();
-    else if (pressed) press(pressed);
-    else return false;
-    return true;
+    if (
+      action &&
+      e.key === 'ArrowRight' &&
+      !isTyping(e) &&
+      !document.activeElement?.closest('[data-timeline]')
+    ) {
+      return true;
+    }
+    return false;
   });
 
   const box = useRef<HTMLDivElement>(null);
@@ -156,12 +138,15 @@ export function ActionBar({
   useLayoutEffect(() => {
     const before = was.current;
     was.current = open;
-    if (before === open || document.activeElement !== document.body) return;
+    if (before === open) return;
+    const on = document.activeElement;
+    if (on !== null && on !== document.body && !box.current?.contains(on))
+      return;
     const wanted =
       open === null
         ? `[data-kind="${before}"]`
         : open === 'snooze'
-          ? '[data-lengths] button'
+          ? '[data-lengths] button[tabindex="0"]'
           : open === 'challenge' || open === 'reply'
             ? '[data-signer-input], textarea'
             : '[data-panel-header] button';
@@ -186,12 +171,7 @@ export function ActionBar({
           style={part(c.id, 'actions')}
         >
           {right && (
-            <Button
-              variant="primary"
-              data-kind="right"
-              shortcut="a"
-              onClick={quiet}
-            >
+            <Button variant="primary" data-kind="right" onClick={quiet}>
               {fresh.right}
             </Button>
           )}
@@ -200,7 +180,6 @@ export function ActionBar({
               variant="primary"
               key={a.kind}
               data-kind={a.kind}
-              shortcut={keyOf(a)}
               onClick={() => press(a)}
             >
               {labelOf(a)}
@@ -212,18 +191,12 @@ export function ActionBar({
                 variant="secondary"
                 key={a.kind}
                 data-kind={a.kind}
-                shortcut={keyOf(a)}
                 onClick={() => press(a)}
               >
                 {labelOf(a)}
               </Button>
             ))}
-            <Button
-              variant="secondary"
-              data-kind="archive"
-              shortcut={ARCHIVE_KEY}
-              onClick={archive}
-            >
+            <Button variant="secondary" data-kind="archive" onClick={archive}>
               Archive
             </Button>
           </div>
@@ -249,7 +222,7 @@ export function ActionBar({
                 className={styles.backButton}
                 onClick={close}
               >
-                Back <Kbd className={styles.backKbd}>esc</Kbd>
+                Back
               </Button>
             </header>
           )}

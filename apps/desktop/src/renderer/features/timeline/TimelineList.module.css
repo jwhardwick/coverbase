@@ -115,10 +115,6 @@
   margin-left: var(--space-4);
 }
 
-.comingKbd {
-  margin-left: var(--space-4);
-}
-
 @keyframes scroll-ends {
   from {
     --above: 0px;
