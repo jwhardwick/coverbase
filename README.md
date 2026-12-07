@@ -1,10 +1,16 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# basecompute-bill-takehome
+# CoverBase
 
 An on-device agent that watches bills, renewals and subscriptions, with a simulated world to run it in: an inbox, a bank feed, a documents folder, company websites and a clock you control.
 
 It finds what you pay again and again from the bank, looks each one up in your mail, and shows what changed beside the words that say so. When you approve a letter it sends it, waits, and finds the reply by its conversation, also after a restart. Code then works out what came of it: a lower price, a reply for you to read, or no answer yet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/screenshot-light.png">
+  <img src="assets/screenshot-light.png" alt="CoverBase timeline and inspector card">
+</picture>
 
 ## Run it
 
@@ -18,7 +24,7 @@ npm start
 
 This opens the app and starts the simulated world. The control panel is at <http://127.0.0.1:4810/panel>.
 
-Without a key, everything runs except reading: new items are fetched and wait.
+Without a key, `npm run ui` opens the interface immediately in a browser over a saved run (with a day slider), and `npm test` / `npm run test:e2e` run the full unit and Electron smoke suites. With `npm start` and no key, everything runs except reading: new items are fetched and wait.
 
 ## Run it on your own Up and Gmail
 
@@ -95,4 +101,6 @@ PDFs are built from scratch by `scripts/build-pdfs.ts`. `PRIVATE_TERMS` names a 
   - `src/present/`: pure, DOM-free presentation helpers (timeline rows, facts, formatting, copy, status, and letter drafts) shared by the main process menu and the renderer.
   - `src/tokens/`: light/dark design tokens exported from Figma (`tokens.css`, `tokens.ts`).
   - `src/renderer/`: React UI organised into `state/`, `hooks/`, `ui/` primitives, `features/` (`first-read`, `timeline`, `inspector`, `commitment`, `connections`), and co-located CSS Modules.
-- `docs/ARCHITECTURE.md`: system boundaries and key design decisions.
+- `docs/ARCHITECTURE.md`: [system boundaries and key design decisions](docs/ARCHITECTURE.md).
+- `docs/model-timings.md`: [measured model latencies, prompt-shape experiments, and eval scores](docs/model-timings.md).
+- `docs/demo-script.md`: [step-by-step walkthrough](docs/demo-script.md) of the simulated world stories.
