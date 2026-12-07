@@ -259,6 +259,22 @@ test('archiving takes a commitment off the list for good, the rows below slide u
   );
   await k.ui.page.locator('[data-toast] button').click();
   await expect.poll(() => k.ui.rows()).toEqual(rows);
+  await expect
+    .poll(() =>
+      k.ui.page.evaluate(() => {
+        const row = document.querySelector<HTMLElement>(
+          '[data-bill][data-open="true"]',
+        );
+        const glide = document.querySelector<HTMLElement>(
+          '[data-glide]:not([hidden])',
+        );
+        if (!row || !glide) return null;
+        return Math.abs(
+          glide.getBoundingClientRect().top - row.getBoundingClientRect().top,
+        );
+      }),
+    )
+    .toBeLessThan(0.5);
 });
 
 test('archiving the last row opens the one before it, not the first', async () => {
@@ -270,6 +286,22 @@ test('archiving the last row opens the one before it, not the first', async () =
   expect(await k.ui.open()).toBe(rows.at(-2));
   await k.ui.page.locator('[data-toast] button').click();
   await expect.poll(() => k.ui.rows()).toEqual(rows);
+  await expect
+    .poll(() =>
+      k.ui.page.evaluate(() => {
+        const row = document.querySelector<HTMLElement>(
+          '[data-bill][data-open="true"]',
+        );
+        const glide = document.querySelector<HTMLElement>(
+          '[data-glide]:not([hidden])',
+        );
+        if (!row || !glide) return null;
+        return Math.abs(
+          glide.getBoundingClientRect().top - row.getBoundingClientRect().top,
+        );
+      }),
+    )
+    .toBeLessThan(0.5);
 });
 
 test('when nothing is left that needs the person, it says they are caught up', async () => {

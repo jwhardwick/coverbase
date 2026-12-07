@@ -16,21 +16,40 @@ export function Glide({
     topOf(key, listing),
   );
 
-  useLayoutEffect(() => {
-    void order;
-    const el = ref.current!;
-    const top = open === null ? null : measure(open, el.parentElement!);
+  const sync = useEffectEvent((target: string | null, snap: boolean) => {
+    const el = ref.current;
+    if (!el?.parentElement) return;
+    const top = target === null ? null : measure(target, el.parentElement);
     el.hidden = top === null;
-    if (open === null || top === null) {
+    if (target === null || top === null) {
       had.current = null;
       return;
     }
-    if (had.current?.open === open && had.current.top === top) return;
+    if (had.current?.open === target && had.current.top === top) return;
+    for (const a of el.getAnimations()) {
+      if (!(a instanceof CSSTransition) && !(a instanceof CSSAnimation))
+        a.cancel();
+    }
     el.style.transition =
-      had.current === null || had.current.open === open ? 'none' : '';
+      snap || had.current === null || had.current.open === target ? 'none' : '';
     el.style.transform = `translateY(${top}px)`;
-    had.current = { open, top };
+    had.current = { open: target, top };
+  });
+
+  useLayoutEffect(() => {
+    void order;
+    sync(open, false);
   }, [open, order]);
+
+  useLayoutEffect(() => {
+    const listing = ref.current?.parentElement;
+    if (!listing) return;
+    const sized = new ResizeObserver(() =>
+      sync(had.current?.open ?? null, true),
+    );
+    sized.observe(listing);
+    return () => sized.disconnect();
+  }, []);
 
   return (
     <div

@@ -17,7 +17,11 @@ import {
   timeOf,
 } from '../../../present/rows.ts';
 import { cx } from '../../hooks/cx.ts';
-import { type FlipSnapshot, useFlipList } from '../../hooks/useFlipList.ts';
+import {
+  type FlipSnapshot,
+  layoutTop,
+  useFlipList,
+} from '../../hooks/useFlipList.ts';
 import { useBoard } from '../../state/desk.tsx';
 import type { Shows } from '../../state/navigation.ts';
 import { Button } from '../../ui/Button.tsx';
@@ -75,18 +79,20 @@ export function TimelineList({
   const pastShown = history.length > 0;
   const order = useMemo(
     () =>
-      `${history.length}\n${rows.map((r) => r.key).join('\n')}\n${entries.length}`,
-    [history.length, rows, entries.length],
+      `${laid.height}:${later}\n${entries
+        .map((e) => ('c' in e ? e.key : `m:${e.label}`))
+        .join('\n')}`,
+    [laid.height, later, entries],
   );
 
   const topOf = (key: string, listing: Element): number | null => {
     const row = laid.topOf.has(key)
       ? null
-      : listing.querySelector(
+      : listing.querySelector<HTMLElement>(
           `[data-ahead] [data-bill][data-key="${CSS.escape(key)}"]`,
         );
     return row
-      ? row.getBoundingClientRect().top - listing.getBoundingClientRect().top
+      ? layoutTop(row, listing as HTMLElement)
       : (laid.topOf.get(key) ?? null);
   };
 
