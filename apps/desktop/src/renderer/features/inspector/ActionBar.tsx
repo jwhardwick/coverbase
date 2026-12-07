@@ -116,22 +116,21 @@ export function ActionBar({
     setOpen(null);
   };
 
-  useKeybindings('panel', (e) => {
-    if (sending) return false;
-    if (action && e.key === 'Escape') {
-      close();
-      return true;
-    }
-    if (
-      action &&
-      e.key === 'ArrowRight' &&
-      !isTyping(e) &&
-      !document.activeElement?.closest('[data-timeline]')
-    ) {
-      return true;
-    }
-    return false;
-  });
+  useKeybindings(
+    'panel',
+    (e) => {
+      if (e.key === 'Escape') {
+        close();
+        return true;
+      }
+      return (
+        e.key === 'ArrowRight' &&
+        !isTyping(e) &&
+        !document.activeElement?.closest('[data-timeline]')
+      );
+    },
+    Boolean(action) && !sending,
+  );
 
   const box = useRef<HTMLDivElement>(null);
   const was = useRef(open);

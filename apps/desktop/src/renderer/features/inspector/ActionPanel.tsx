@@ -2,14 +2,7 @@ import { type ReactNode, useRef, useState } from 'react';
 import type { Action } from '../../../core/commitments/actions.ts';
 import type { Commitment } from '../../../core/commitments/build.ts';
 import { signed } from '../../../present/copy.ts';
-import {
-  away,
-  capital,
-  comesBack,
-  money,
-  onDay,
-  onDayFor,
-} from '../../../present/format.ts';
+import { away, comesBack, money, onDay } from '../../../present/format.ts';
 import { letterFor } from '../../../present/letters.ts';
 import { paymentsOf } from '../../../present/rows.ts';
 import { isTyping } from '../../hooks/keys.ts';
@@ -86,11 +79,7 @@ function SnoozeOptions({
           onClick={() => onSnooze(action, i)}
         >
           <span>{l.label}</span>
-          <span className={styles.snoozeWhen}>
-            {l.until === null
-              ? capital(comesBack(null, now))
-              : onDayFor(l.until, now)}
-          </span>
+          <span className={styles.snoozeWhen}>{comesBack(l.until, now)}</span>
         </button>
       ))}
     </fieldset>

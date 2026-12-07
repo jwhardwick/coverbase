@@ -63,11 +63,7 @@ test('when a snooze ends is said with a year only when it is not this one', () =
     comesBack('2026-04-05', now),
     comesBack('2027-03-05', now),
     comesBack(null, now),
-  ]).toEqual([
-    'back Sun 5 Apr',
-    'back 5 Mar 2027',
-    'only if something happens',
-  ]);
+  ]).toEqual(['Sun 5 Apr', '5 Mar 2027', 'Only if something happens']);
   expect([snoozedTo('2026-04-05', now), snoozedTo(null, now)]).toEqual([
     'snoozed to Sun 5 Apr',
     'snoozed until it changes',

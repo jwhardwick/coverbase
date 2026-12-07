@@ -57,7 +57,7 @@ export const onDayFor = (date: string, now: number): string =>
   date.slice(0, 4) === today(now).slice(0, 4) ? onDay(date) : onDayYear(date);
 
 export const comesBack = (until: string | null, now: number): string =>
-  until === null ? 'only if something happens' : `back ${onDayFor(until, now)}`;
+  until === null ? 'Only if something happens' : onDayFor(until, now);
 
 export const snoozedTo = (until: string | null, now: number): string =>
   until === null
