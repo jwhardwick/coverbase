@@ -21,7 +21,6 @@ import { type FlipSnapshot, useFlipList } from '../../hooks/useFlipList.ts';
 import { useBoard } from '../../state/desk.tsx';
 import type { Shows } from '../../state/navigation.ts';
 import { Button } from '../../ui/Button.tsx';
-import { Kbd } from '../../ui/Kbd.tsx';
 import { BillRow } from './BillRow.tsx';
 import type { AddedSummary } from './CaughtUp.tsx';
 import { Glide } from './Glide.tsx';
@@ -111,11 +110,12 @@ export function TimelineList({
   }, [open]);
 
   useLayoutEffect(() => {
+    void open;
     if (stop === null) return;
     const on = document.activeElement;
     if (on === null || on === document.body || view.current!.contains(on))
       focusStop(view.current!);
-  }, [stop]);
+  }, [stop, open]);
 
   useFlipList(view, order, consumeFlip);
 
@@ -154,7 +154,7 @@ export function TimelineList({
           <>
             <PastHistory laid={laid} stop={stop} renderBill={renderBill} />
             <p className={styles.hint} data-key="hint">
-              Keep pressing <Kbd>↑</Kbd> for paid history
+              Scroll up for paid history
             </p>
           </>
         )}
@@ -222,7 +222,7 @@ export function TimelineList({
                   className={styles.comingLink}
                   onClick={onShowEverything}
                 >
-                  Show everything <Kbd className={styles.comingKbd}>e</Kbd>
+                  Show everything
                 </Button>
               </p>
             ))}

@@ -27,10 +27,12 @@
   --space-24: 24px;
   --space-32: 32px;
   --space-40: 40px;
-  --radius-kbd: 4px;
+  --radius-badge: 4px;
   --radius-logo: 6px;
   --radius-control: 7px;
   --radius-row: 8px;
+  --radius-inset: 9px;
+  --radius-panel: 10px;
   --radius-card: 12px;
   --layout-rail: 32px;
   --layout-date: 88px;
@@ -44,6 +46,7 @@
   --layout-card: 400px;
   --stroke-hair: 1px;
   --stroke-today: 2px;
+  --stroke-focus: 2px;
 
   --surface-window: #f3efe6;
   --surface-card: #fffdf8;

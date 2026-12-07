@@ -21,8 +21,8 @@
 .panel {
   padding: var(--space-12);
   border: var(--stroke-hair) solid var(--line-rule);
-  border-radius: 10px;
-  background: var(--surface-field);
+  border-radius: var(--radius-panel);
+  background: var(--surface-selected);
   animation: fade-in-up 0.2s;
   display: grid;
   gap: var(--space-10);
@@ -47,13 +47,20 @@
   align-items: center;
 }
 
-.backButton {
-  padding: var(--space-2) var(--space-8);
-  height: auto;
+.panelHeader b {
+  font-weight: var(--type-weight-semibold);
 }
 
-.backKbd {
-  margin-left: var(--space-4);
+.backButton {
+  padding: var(--space-4) var(--space-10);
+  height: auto;
+  font-size: var(--type-size-small);
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.backButton:hover {
+  color: var(--text-primary);
 }
 
 @keyframes fade-in-up {

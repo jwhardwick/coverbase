@@ -119,7 +119,7 @@ export async function start(
     });
     await look?.({ page, release: reader.release, post });
     await page.locator('[data-timeline-page]').waitFor({ timeout: 60_000 });
-    await page.keyboard.press('e');
+    await page.locator('[data-pick] button', { hasText: 'Everything' }).click();
     await page
       .locator('[data-pick] button[aria-pressed="true"]', {
         hasText: 'Everything',
@@ -204,7 +204,9 @@ export async function start(
       ),
     everything: async () => {
       await page.locator('[data-timeline-page]').waitFor();
-      await page.keyboard.press('e');
+      await page
+        .locator('[data-pick] button', { hasText: 'Everything' })
+        .click();
       await page
         .locator('[data-pick] button[aria-pressed="true"]', {
           hasText: 'Everything',
@@ -218,7 +220,9 @@ export async function start(
       );
     },
     commitment: async (company: string) => {
-      await page.keyboard.press('e');
+      await page
+        .locator('[data-pick] button', { hasText: 'Everything' })
+        .click();
       const row = page.locator(
         `[data-bill][data-kind="due"][data-company="${company}"]`,
       );

@@ -1,7 +1,6 @@
 import { cx } from '../hooks/cx.ts';
 import styles from './BackLink.module.css';
 import { Button } from './Button.tsx';
-import { Kbd } from './Kbd.tsx';
 
 export function BackLink({
   onBack,
@@ -18,7 +17,7 @@ export function BackLink({
         onClick={onBack}
         aria-label="Back to the timeline"
       >
-        ‹ Timeline <Kbd>←</Kbd>
+        ‹ Timeline
       </Button>
     </div>
   );

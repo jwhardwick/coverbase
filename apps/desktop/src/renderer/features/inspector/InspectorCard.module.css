@@ -17,9 +17,37 @@
 
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-12);
-  padding: var(--space-20) var(--space-20) 0;
+  margin: var(--space-12) var(--space-12) 0;
+  padding: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-inset);
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.header:hover {
+  background: var(--surface-selected);
+}
+
+.chevron {
+  flex: none;
+  margin-right: calc(var(--space-2) * -1);
+  color: var(--text-muted);
+  transition: color 0.12s ease;
+}
+
+.header:hover .chevron,
+.header:focus-visible .chevron {
+  color: var(--text-secondary);
+}
+
+:global(html[data-still]) .header,
+:global(html[data-still]) .chevron {
+  transition: none;
 }
 
 .who {
@@ -59,7 +87,7 @@
   min-height: 0;
   overflow: hidden auto;
   scrollbar-width: none;
-  padding: var(--space-18) var(--space-20) var(--space-20);
+  padding: var(--space-10) var(--space-20) var(--space-20);
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -92,7 +120,7 @@
   scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  padding: 3px var(--space-20) var(--space-20);
+  padding: 5px var(--space-20) var(--space-20);
 }
 
 .composing .cardActions {
@@ -158,27 +186,6 @@
   color: var(--text-muted);
 }
 
-.step {
-  display: flex;
-  align-items: center;
-  gap: var(--space-10);
-  padding: var(--space-12) var(--space-20);
-  border-top: var(--stroke-hair) solid var(--line-rule);
-  font-variant-numeric: tabular-nums;
-}
-
-.step small {
-  white-space: nowrap;
-}
-
-.push {
-  flex: 1;
-}
-
-.open {
-  min-width: 0;
-}
-
 @container card (max-width: 340px) {
   .amount {
     font-size: var(--type-size-body);
@@ -186,19 +193,6 @@
 
   .who strong {
     white-space: normal;
-  }
-
-  .step {
-    flex-wrap: wrap;
-  }
-
-  .push {
-    display: none;
-  }
-
-  .open {
-    flex: 1 1 100%;
-    justify-content: center;
   }
 
   .facts {

@@ -66,7 +66,6 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: var(--space-4);
   font-size: var(--type-size-small);
   line-height: 17px;
   color: var(--text-muted);
@@ -112,10 +111,6 @@
 }
 
 .comingLink {
-  margin-left: var(--space-4);
-}
-
-.comingKbd {
   margin-left: var(--space-4);
 }
 

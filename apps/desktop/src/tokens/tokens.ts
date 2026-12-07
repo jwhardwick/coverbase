@@ -78,10 +78,12 @@ export const size = {
   'space/24': 24,
   'space/32': 32,
   'space/40': 40,
-  'radius/kbd': 4,
+  'radius/badge': 4,
   'radius/logo': 6,
   'radius/control': 7,
   'radius/row': 8,
+  'radius/inset': 9,
+  'radius/panel': 10,
   'radius/card': 12,
   'layout/rail': 32,
   'layout/date': 88,
@@ -95,6 +97,7 @@ export const size = {
   'layout/card': 400,
   'stroke/hair': 1,
   'stroke/today': 2,
+  'stroke/focus': 2,
 } as const;
 
 export const type = {

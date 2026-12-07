@@ -79,7 +79,15 @@ export type LogoSize = keyof typeof GLYPH;
 const NONE: ShownLogo = { colour: 'slate', mark: null, found: null };
 const ARRIVE = { duration: 240, easing: 'cubic-bezier(.2, .9, .25, 1)' };
 
-export function Logo({ c, size }: { c: Commitment; size: LogoSize }) {
+export function Logo({
+  c,
+  size,
+  style,
+}: {
+  c: Commitment;
+  size: LogoSize;
+  style?: CSSProperties;
+}) {
   const board = useBoard();
   const { colour, mark } = board.logos[c.id] ?? NONE;
   return (
@@ -88,6 +96,7 @@ export function Logo({ c, size }: { c: Commitment; size: LogoSize }) {
       colour={colour}
       icon={mark?.type === 'icon' ? mark.icon : null}
       size={size}
+      style={style}
     />
   );
 }
@@ -97,11 +106,13 @@ function Tile({
   colour,
   icon,
   size,
+  style,
 }: {
   company: string;
   colour: Colour;
   icon: Icon | null;
   size: LogoSize;
+  style?: CSSProperties;
 }) {
   const Drawn = icon && DRAWN[icon];
   const tile = useRef<HTMLSpanElement>(null);
@@ -124,7 +135,7 @@ function Tile({
       data-size={size}
       data-colour={colour}
       data-icon={icon ?? undefined}
-      style={{ '--who': PALETTE[colour] } as CSSProperties}
+      style={{ ...style, '--who': PALETTE[colour] } as CSSProperties}
     >
       {Drawn ? (
         <Drawn size={GLYPH[size]} strokeWidth={2.25} />

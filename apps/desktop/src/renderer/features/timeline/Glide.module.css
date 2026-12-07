@@ -20,6 +20,6 @@
 
 [data-listing="true"]:has([data-bill][data-open="true"]:focus-visible)
   .surface {
-  outline: 2px solid var(--text-primary);
-  outline-offset: -2px;
+  outline: var(--stroke-focus) solid var(--text-primary);
+  outline-offset: calc(var(--stroke-focus) * -1);
 }

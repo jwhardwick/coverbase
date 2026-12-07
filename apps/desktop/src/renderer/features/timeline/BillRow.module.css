@@ -132,7 +132,7 @@
 .stamp {
   flex: none;
   padding: 1px var(--space-6);
-  border-radius: var(--radius-kbd);
+  border-radius: var(--radius-badge);
   background: var(--status-save-tint);
   font-size: var(--type-size-micro);
   line-height: 15px;
